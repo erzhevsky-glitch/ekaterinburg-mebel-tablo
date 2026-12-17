@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Охота: Екатеринбург · кухня и мебель на заказ</title>
+<style>
+:root{--blue:#567FE8;--ink:#2B292E;--gray:#C6C6C6;--bg:#fff;--card:#fff;--soft:#F4F6FB;--line:#e8e8ec;--mute:#6b6970;--note:#FFF6E5;--on-accent:#fff;--red:#E3554F;--amber:#E9A23B;--green:#3FA36B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ECEAF0;--gray:#4A4850;--bg:#1C1B1F;--card:#242327;--soft:#2C2B31;--line:#3A393F;--mute:#A6A3AD;--note:#3A3220;--blue:#7C9CF0;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#ECEAF0;--gray:#4A4850;--bg:#1C1B1F;--card:#242327;--soft:#2C2B31;--line:#3A393F;--mute:#A6A3AD;--note:#3A3220;--blue:#7C9CF0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;padding:24px clamp(16px,4vw,48px) 64px}
+header{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+h1{font-size:clamp(24px,3.4vw,38px);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:4px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:0 0 20px}
+.tile{background:var(--soft);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font-size:30px;line-height:1.1;color:var(--blue);font-variant-numeric:tabular-nums}
+.tile.hot b{color:var(--red)}
+.tile span{font-size:13px;color:var(--mute)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.toolbar .sep{width:1px;height:22px;background:var(--gray);margin:0 6px}
+.toolbar button{border:1px solid var(--gray);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.toolbar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toolbar button:focus-visible,.copy:focus-visible,.status select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.card{border:1px solid var(--gray);border-radius:18px;margin-bottom:16px;overflow:hidden;background:var(--card)}
+.card.lvl-горячо{border-color:var(--red)}
+.card-head{display:grid;grid-template-columns:auto 1fr auto;gap:18px;padding:18px 20px;background:var(--soft);align-items:start}
+.score{width:72px;height:72px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--gray);color:var(--on-accent);flex:none}
+.lvl-горячо .score{background:var(--red)}.lvl-тепло .score{background:var(--amber)}
+.score-n{font-size:26px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.score-l{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.num{font-size:12px;color:var(--mute);letter-spacing:.06em}
+h2{margin:0;font-size:22px;line-height:1.2}
+.meta{margin-top:4px;font-size:14px}
+.why{margin-top:6px;font-size:12px;color:var(--mute)}
+.status{text-align:right;font-size:13px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.save-note{margin:0 auto 14px;max-width:1100px;padding:10px 14px;border-radius:10px;background:#fff4d6;color:#5a4300;font-size:14px}.save-note.ok{background:#e8f6ee;color:#14532d}
+.status select{display:block;margin-top:4px;font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--gray);background:var(--card);color:var(--ink)}
+.card-body{display:grid;grid-template-columns:1fr 1.2fr;gap:0}
+.card-body section{padding:16px 20px}
+.card-body section+section{border-left:1px solid var(--line)}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:14px 0 6px;display:flex;align-items:center;gap:10px}
+h3:first-child{margin-top:0}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--on-accent);vertical-align:middle}
+.b-red{background:var(--red)}.b-amber{background:var(--amber)}.b-green{background:var(--green)}.b-gray{background:#9a98a0}
+.chip{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--gray);text-decoration:none;color:var(--ink);font-size:13px;margin:0 6px 6px 0}
+.chip-primary{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}
+.note{background:var(--note);border-radius:10px;padding:10px 12px;font-size:13px}
+.prices{margin:0;padding-left:18px;font-size:14px}.prices li{margin:2px 0}
+blockquote{margin:0;padding:10px 14px;border-left:3px solid var(--blue);background:var(--soft);border-radius:0 10px 10px 0;font-size:14px}
+blockquote footer{font-size:12px;color:var(--mute);margin-top:4px}
+.msg{width:100%;font:inherit;font-size:14px;border:1px solid var(--gray);border-radius:10px;padding:10px 12px;resize:vertical;background:var(--card);color:var(--ink)}
+.copy{font:inherit;font-size:12px;text-transform:none;letter-spacing:0;border:1px solid var(--blue);background:var(--card);color:var(--blue);border-radius:999px;padding:3px 10px;cursor:pointer}
+.copy.done{background:var(--blue);color:var(--on-accent)}
+.demo a{word-break:break-all}
+.slot{color:var(--mute);font-size:13px;border:1px dashed var(--gray);border-radius:8px;padding:6px 10px;display:inline-block}
+.muted{color:var(--mute)}.small{font-size:13px}
+a{color:var(--blue)}
+footer.page{margin-top:32px;font-size:13px;color:var(--mute)}
+@media (max-width:760px){.card-head{grid-template-columns:auto 1fr}.status{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}.card-body{grid-template-columns:1fr}.card-body section+section{border-left:0;border-top:1px solid #e8e8ec}}
+</style>
+</head>
+<body data-hunt="ekaterinburg-mebel">
+<header>
+  <h1>Охота: Екатеринбург · кухня и мебель на заказ<small>Собрано 2026-12-17 · обновлено 2026-12-17 · запрос «мебель на заказ» · только открытые данные Яндекс.Карт</small></h1>
+</header>
+<div class="board">
+  <div class="tile"><b>5</b><span>бизнесов в базе</span></div>
+  <div class="tile hot"><b>5</b><span>горячих (индекс 70+)</span></div>
+  <div class="tile"><b>5</b><span>без сайта или с заглушкой</span></div>
+  <div class="tile"><b>5</b><span>есть куда написать</span></div>
+  <div class="tile"><b>5</b><span>демо-сайтов готово</span></div>
+</div>
+<div class="toolbar">
+  <span class="small muted">Показать:</span>
+  <button data-filter="all" class="on">все</button>
+  <button data-filter="hot">горячие</button>
+  <button data-filter="nosite">без сайта</button>
+  <button data-filter="writable">есть куда написать</button>
+  <span class="sep"></span>
+  <span class="small muted">Сортировать:</span>
+  <button data-sort="score" class="on">по индексу</button>
+  <button data-sort="reviews">по отзывам</button>
+  <button data-sort="rating">по рейтингу</button>
+</div>
+<div id="save-note" class="save-note" hidden></div>
+<p class="small" style="max-width:1100px;margin:0 auto 12px"><a href="/табло.html" id="tablo-link">Табло отправок: кому сегодня писать →</a></p>
+<main id="list">
+
+<article class="card lvl-горячо" data-id="1224579843" data-n="2" data-status="новый" data-level="горячо" data-nosite="1" data-writable="1" data-score="95" data-rating="4.4" data-reviews="80">
+  <div class="card-head">
+    <div class="score" title="нет сайта +45 · отзывов больше 50 +25 · рейтинг 4,3–4,6 +10 · есть куда написать +10 · прайс устарел +5"><span class="score-n">95</span><span class="score-l">горячо</span></div>
+    <div class="who">
+      <div class="num">№2</div>
+      <h2>Meb96</h2>
+      <div class="muted">Мебель для кухни · Екатеринбург, ул. Крупносортщиков, 14, офис 104</div>
+      <div class="meta">★ 4,4 · 80 отзывов · 206 фото</div>
+      <div class="why">нет сайта +45 · отзывов больше 50 +25 · рейтинг 4,3–4,6 +10 · есть куда написать +10 · прайс устарел +5</div>
+    </div>
+    <div class="status">
+      <label>Статус
+        <select class="status-select">
+          <option selected>новый</option><option >написал</option><option >ответил</option><option >оплатил</option><option >отказ</option>
+        </select>
+      </label>
+      <label class="small">Куда писали
+        <select class="channel-select">
+          <option value="">не отмечено</option><option >WhatsApp</option><option >Telegram</option><option >MAX</option><option >ВКонтакте</option><option >почта</option><option >другое</option>
+        </select>
+      </label>
+      <span class="small muted series"></span>
+      <span class="small muted st-at"></span>
+      <a class="muted small" href="https://yandex.ru/maps/org/meb96/1224579843/" target="_blank" rel="noopener">карточка на Картах</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <section>
+      <h3>Сайт</h3><span class="badge b-red">сайта нет</span><div class="muted small">Свой сайт в карточке не указан – есть только карточка на Яндекс.Картах и мессенджеры.</div>
+      <h3>Куда написать</h3>
+      <div class="channels"><a class="chip chip-primary" href="https://wa.me/79221769696" target="_blank" rel="noopener">WhatsApp по номеру</a> <a class="chip chip-primary" href="https://t.me/+79221769696" target="_blank" rel="noopener">Телеграм по номеру</a></div>
+      <div class="muted small">Телефон: +73433511949</div>
+      <h3>Часы</h3><div class="small">Пн–Пт 09:00–21:00, Сб 10:00–17:00, Вс – выходной</div>
+      <h3>Цены с карточки</h3><ul class="prices"><li>Тумба (сторонний товар) <b>14 600 ₽</b></li><li>Банкетка (сторонний товар) <b>9 030 ₽</b></li><li>Барный стул (сторонний товар) <b>9 300 ₽</b></li></ul><div class="muted small">Давно не обновлялось</div>
+      
+    </section>
+    <section>
+      <h3>Крючок из отзывов</h3><blockquote>«Заказала кухонный гарнитур, привезли в срок, менеджер Анна ответила на все вопросы и помогла с доп комплектацией»<footer>Светлана Г., 23 апреля 2024 · ★★★★★</footer></blockquote><div class="small">Клиентка хвалит доставку в срок и помощь менеджера. В демо показаны кухни и мебель для дома из карточки, калькулятор и кнопки WhatsApp и Telegram.</div>
+      <h3>Сообщение <button class="copy" type="button">Скопировать</button></h3>
+      <textarea class="msg" readonly rows="8">Здравствуйте! Меня зовут Евгений, я делаю сайты для местного бизнеса. В отзыве на Яндекс Картах от 23 апреля 2024 года Светлана Г. пишет: «Заказала кухонный гарнитур, привезли в срок, менеджер Анна ответила на все вопросы и помогла с доп комплектацией». В демо я собрал кухни и мебель для дома из Вашей карточки, добавил калькулятор и кнопки WhatsApp и Telegram, чтобы клиент мог сразу отправить Вам расчёт.
+
+https://erzhevsky-glitch.github.io/mebel-1224579843-demo/
+
+Следом отправлю короткий ролик – в нём видно, как сайт выглядит на телефоне. Вам был бы интересен такой сайт и что Вы хотели бы добавить на страницу?</textarea>
+      <h3>Ссылка на демо-сайт</h3><div class="demo"><a href="https://erzhevsky-glitch.github.io/mebel-1224579843-demo/" target="_blank" rel="noopener">https://erzhevsky-glitch.github.io/mebel-1224579843-demo/</a></div>
+    </section>
+  </div>
+</article>
+
+<article class="card lvl-горячо" data-id="145387238022" data-n="1" data-status="новый" data-level="горячо" data-nosite="1" data-writable="1" data-score="85" data-rating="5" data-reviews="43">
+  <div class="card-head">
+    <div class="score" title="нет сайта +45 · отзывов 11–50 +15 · рейтинг от 4,7 +15 · есть куда написать +10"><span class="score-n">85</span><span class="score-l">горячо</span></div>
+    <div class="who">
+      <div class="num">№1</div>
+      <h2>Метры</h2>
+      <div class="muted">Мебель на заказ · Екатеринбург, ул. Толедова, 43Б</div>
+      <div class="meta">★ 5,0 · 43 отзывов · 498 фото</div>
+      <div class="why">нет сайта +45 · отзывов 11–50 +15 · рейтинг от 4,7 +15 · есть куда написать +10</div>
+    </div>
+    <div class="status">
+      <label>Статус
+        <select class="status-select">
+          <option selected>новый</option><option >написал</option><option >ответил</option><option >оплатил</option><option >отказ</option>
+        </select>
+      </label>
+      <label class="small">Куда писали
+        <select class="channel-select">
+          <option value="">не отмечено</option><option >WhatsApp</option><option >Telegram</option><option >MAX</option><option >ВКонтакте</option><option >почта</option><option >другое</option>
+        </select>
+      </label>
+      <span class="small muted series"></span>
+      <span class="small muted st-at"></span>
+      <a class="muted small" href="https://yandex.ru/maps/org/metry/145387238022/" target="_blank" rel="noopener">карточка на Картах</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <section>
+      <h3>Сайт</h3><span class="badge b-red">сайта нет</span><div class="muted small">Свой сайт в карточке не указан – есть только карточка на Яндекс.Картах и страницы в мессенджерах.</div>
+      <h3>Куда написать</h3>
+      <div class="channels"><a class="chip chip-primary" href="https://wa.me/79630379837" target="_blank" rel="noopener">WhatsApp по номеру</a> <a class="chip chip-primary" href="https://t.me/mebelkuhniekb" target="_blank" rel="noopener">Телеграм</a> <a class="chip chip-primary" href="https://max.ru/u/f9LHodD0cOJTnL3vAgvZFrvPHNJoXLzO7ewv4Ix-I7-BpyRnAnJbHI4U9Z8" target="_blank" rel="noopener">Макс</a> <a class="chip chip-primary" href="https://vk.ru/mebel.kuhni_ekb" target="_blank" rel="noopener">ВКонтакте</a></div>
+      <div class="muted small">Телефон: +79630379837</div>
+      <h3>Часы</h3><div class="small">Пн–Сб 09:00–18:00, Вс – выходной</div>
+      <h3>Цены с карточки</h3><ul class="prices"><li>Угловой трёхуровневый гарнитур <b>220 000 ₽</b></li><li>Угловая кухня с антресолями <b>230 000 ₽</b></li><li>Кухня на заказ в современном стиле <b>384 000 ₽</b></li></ul><div class="muted small">Обновлено 11 ноября</div>
+      
+    </section>
+    <section>
+      <h3>Крючок из отзывов</h3><blockquote>«Благодаря этой компании у нас теперь красивая мебель,выполненная по нашим пожеланиям и размерам!»<footer>Елена Попкова, 23 сентября 2024 · ★★★★★</footer></blockquote><div class="small">Клиентка хвалит мебель, сделанную по её размерам. В демо вынесены кухни из карточки с ценами-ориентирами и калькулятор расчёта с отправкой в мессенджер.</div>
+      <h3>Сообщение <button class="copy" type="button">Скопировать</button></h3>
+      <textarea class="msg" readonly rows="8">Здравствуйте! Меня зовут Евгений, я делаю сайты для местного бизнеса. В отзыве на Яндекс Картах от 23 сентября 2024 года Елена Попкова пишет: «Благодаря этой компании у нас теперь красивая мебель,выполненная по нашим пожеланиям и размерам!» На демо-странице я вывел кухни из Вашей карточки с ценами-ориентирами и добавил калькулятор, чтобы клиент мог посчитать пример и отправить расчёт Вам в WhatsApp или Telegram.
+
+https://erzhevsky-glitch.github.io/mebel-145387238022-demo/
+
+Следом отправлю короткий ролик – в нём видно, как сайт выглядит на телефоне. Вам был бы интересен такой сайт и что Вы хотели бы добавить на страницу?</textarea>
+      <h3>Ссылка на демо-сайт</h3><div class="demo"><a href="https://erzhevsky-glitch.github.io/mebel-145387238022-demo/" target="_blank" rel="noopener">https://erzhevsky-glitch.github.io/mebel-145387238022-demo/</a></div>
+    </section>
+  </div>
+</article>
+
+<article class="card lvl-горячо" data-id="113892566871" data-n="3" data-status="новый" data-level="горячо" data-nosite="1" data-writable="1" data-score="80" data-rating="5" data-reviews="43">
+  <div class="card-head">
+    <div class="score" title="сайт-заглушка +35 · отзывов 11–50 +15 · рейтинг от 4,7 +15 · есть куда написать +10 · прайс устарел +5"><span class="score-n">80</span><span class="score-l">горячо</span></div>
+    <div class="who">
+      <div class="num">№3</div>
+      <h2>Настежь</h2>
+      <div class="muted">Мебель на заказ · Екатеринбург, Сибирский тракт, 57, этаж 1, офис 114</div>
+      <div class="meta">★ 5,0 · 43 отзывов · 236 фото</div>
+      <div class="why">сайт-заглушка +35 · отзывов 11–50 +15 · рейтинг от 4,7 +15 · есть куда написать +10 · прайс устарел +5</div>
+    </div>
+    <div class="status">
+      <label>Статус
+        <select class="status-select">
+          <option selected>новый</option><option >написал</option><option >ответил</option><option >оплатил</option><option >отказ</option>
+        </select>
+      </label>
+      <label class="small">Куда писали
+        <select class="channel-select">
+          <option value="">не отмечено</option><option >WhatsApp</option><option >Telegram</option><option >MAX</option><option >ВКонтакте</option><option >почта</option><option >другое</option>
+        </select>
+      </label>
+      <span class="small muted series"></span>
+      <span class="small muted st-at"></span>
+      <a class="muted small" href="https://yandex.ru/maps/org/nastezh/113892566871/" target="_blank" rel="noopener">карточка на Картах</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <section>
+      <h3>Сайт</h3><span class="badge b-red">сайт-заглушка</span> <a class="muted" href="https://nastezh.clients.site/" target="_blank" rel="noopener">nastezh.clients.site</a><div class="muted small">В карточке указан адрес nastezh.clients.site – страница-визитка Яндекс Бизнеса, отдельного сайта нет.</div>
+      <h3>Куда написать</h3>
+      <div class="channels"><a class="chip chip-primary" href="https://wa.me/79655253030" target="_blank" rel="noopener">WhatsApp по номеру</a> <a class="chip chip-primary" href="https://vk.ru/nastezhkomfort" target="_blank" rel="noopener">ВКонтакте</a></div>
+      <div class="muted small">Телефон: +79655253030</div>
+      <h3>Часы</h3><div class="small">Ежедневно 09:00–18:00</div>
+      <h3>Цены с карточки</h3><ul class="prices"><li>Кухня на заказ <b>от 95 000 ₽</b></li><li>Изготовление шкафов-купе <b>от 95 000 ₽</b></li><li>Изготовление мебели в прихожую <b>от 95 000 ₽</b></li></ul><div class="muted small">Давно не обновлялось</div>
+      
+    </section>
+    <section>
+      <h3>Крючок из отзывов</h3><blockquote>«Очень удобно, что Максим приезжает на квартиру с образцами, легко выбрать цвет на месте.»<footer>Мария Б., 8 июля 2025 · ★★★★★</footer></blockquote><div class="small">Клиентка отмечает замер с образцами на дому. В демо вынесены кухни и шкафы из карточки, замер с образцами и калькулятор с отправкой в WhatsApp.</div>
+      <h3>Сообщение <button class="copy" type="button">Скопировать</button></h3>
+      <textarea class="msg" readonly rows="8">Здравствуйте! Меня зовут Евгений, я делаю сайты для местного бизнеса. В отзыве на Яндекс Картах от 8 июля 2025 года Мария Б. пишет: «Очень удобно, что Максим приезжает на квартиру с образцами, легко выбрать цвет на месте.» В демо я собрал кухни и шкафы из Вашей карточки, вынес замер с образцами и добавил калькулятор, чтобы клиент мог отправить Вам расчёт в WhatsApp.
+
+https://erzhevsky-glitch.github.io/mebel-113892566871-demo/
+
+Следом отправлю короткий ролик – в нём видно, как сайт выглядит на телефоне. Вам был бы интересен такой сайт и что Вы хотели бы добавить на страницу?</textarea>
+      <h3>Ссылка на демо-сайт</h3><div class="demo"><a href="https://erzhevsky-glitch.github.io/mebel-113892566871-demo/" target="_blank" rel="noopener">https://erzhevsky-glitch.github.io/mebel-113892566871-demo/</a></div>
+    </section>
+  </div>
+</article>
+
+<article class="card lvl-горячо" data-id="24279081863" data-n="5" data-status="новый" data-level="горячо" data-nosite="1" data-writable="1" data-score="80" data-rating="4.7" data-reviews="13">
+  <div class="card-head">
+    <div class="score" title="сайт-заглушка +35 · отзывов 11–50 +15 · рейтинг от 4,7 +15 · есть куда написать +10 · прайса нет +5"><span class="score-n">80</span><span class="score-l">горячо</span></div>
+    <div class="who">
+      <div class="num">№5</div>
+      <h2>Интерьерные решения</h2>
+      <div class="muted">Мебель для кухни · Екатеринбург, ул. Цвиллинга, 1, этаж 9</div>
+      <div class="meta">★ 4,7 · 13 отзывов · 141 фото</div>
+      <div class="why">сайт-заглушка +35 · отзывов 11–50 +15 · рейтинг от 4,7 +15 · есть куда написать +10 · прайса нет +5</div>
+    </div>
+    <div class="status">
+      <label>Статус
+        <select class="status-select">
+          <option selected>новый</option><option >написал</option><option >ответил</option><option >оплатил</option><option >отказ</option>
+        </select>
+      </label>
+      <label class="small">Куда писали
+        <select class="channel-select">
+          <option value="">не отмечено</option><option >WhatsApp</option><option >Telegram</option><option >MAX</option><option >ВКонтакте</option><option >почта</option><option >другое</option>
+        </select>
+      </label>
+      <span class="small muted series"></span>
+      <span class="small muted st-at"></span>
+      <a class="muted small" href="https://yandex.ru/maps/org/interyernyye_resheniya/24279081863/" target="_blank" rel="noopener">карточка на Картах</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <section>
+      <h3>Сайт</h3><span class="badge b-red">сайт-заглушка</span> <a class="muted" href="https://interernye-resheniya.onligo.ru/" target="_blank" rel="noopener">interernye-resheniya.onligo.ru</a><div class="muted small">В карточке указан адрес interernye-resheniya.onligo.ru – сайт-визитка на конструкторе ONLIGO, а не полноценный сайт.</div>
+      <h3>Куда написать</h3>
+      <div class="channels"><a class="chip chip-primary" href="https://wa.me/79222291340" target="_blank" rel="noopener">WhatsApp по номеру</a> <a class="chip chip-primary" href="https://vk.ru/club221748071" target="_blank" rel="noopener">ВКонтакте</a></div>
+      <div class="muted small">Телефон: +73433835466</div>
+      <h3>Часы</h3><div class="small">Ежедневно 10:00–20:00</div>
+      <h3>Цены с карточки</h3><div class="muted">Цен на карточке нет</div>
+      
+    </section>
+    <section>
+      <h3>Крючок из отзывов</h3><blockquote>«Дизайнеры учли все пожелания по дизайну (огромный выбор материалов на любой вкус) и предложили наилучшее расположение, исходя из особенностей помещения.»<footer>Юлия Х., 7 октября 2024 · ★★★★★</footer></blockquote><div class="small">Клиентка хвалит дизайнеров за выбор материалов и планировку. В демо вынесены кухни и столярные изделия из карточки, выбор материалов и калькулятор с отправкой в WhatsApp.</div>
+      <h3>Сообщение <button class="copy" type="button">Скопировать</button></h3>
+      <textarea class="msg" readonly rows="8">Здравствуйте! Меня зовут Евгений, я делаю сайты для местного бизнеса. В отзыве на Яндекс Картах от 7 октября 2024 года Юлия Х. пишет: «Дизайнеры учли все пожелания по дизайну (огромный выбор материалов на любой вкус) и предложили наилучшее расположение, исходя из особенностей помещения.» В демо я собрал кухни и столярные изделия из Вашей карточки, показал выбор материалов и добавил калькулятор с отправкой расчёта в WhatsApp.
+
+https://erzhevsky-glitch.github.io/mebel-24279081863-demo/
+
+Следом отправлю короткий ролик – в нём видно, как сайт выглядит на телефоне. Вам был бы интересен такой сайт и что Вы хотели бы добавить на страницу?</textarea>
+      <h3>Ссылка на демо-сайт</h3><div class="demo"><a href="https://erzhevsky-glitch.github.io/mebel-24279081863-demo/" target="_blank" rel="noopener">https://erzhevsky-glitch.github.io/mebel-24279081863-demo/</a></div>
+    </section>
+  </div>
+</article>
+
+<article class="card lvl-горячо" data-id="206331728321" data-n="4" data-status="новый" data-level="горячо" data-nosite="1" data-writable="1" data-score="75" data-rating="4.4" data-reviews="9">
+  <div class="card-head">
+    <div class="score" title="нет сайта +45 · отзывов до 10 +5 · рейтинг 4,3–4,6 +10 · есть куда написать +10 · прайса нет +5"><span class="score-n">75</span><span class="score-l">горячо</span></div>
+    <div class="who">
+      <div class="num">№4</div>
+      <h2>Папа Карло</h2>
+      <div class="muted">Мебель для кухни · Екатеринбург, ул. Мамина-Сибиряка, 145, шоурум 467, 4 этаж</div>
+      <div class="meta">★ 4,4 · 9 отзывов · 145 фото</div>
+      <div class="why">нет сайта +45 · отзывов до 10 +5 · рейтинг 4,3–4,6 +10 · есть куда написать +10 · прайса нет +5</div>
+    </div>
+    <div class="status">
+      <label>Статус
+        <select class="status-select">
+          <option selected>новый</option><option >написал</option><option >ответил</option><option >оплатил</option><option >отказ</option>
+        </select>
+      </label>
+      <label class="small">Куда писали
+        <select class="channel-select">
+          <option value="">не отмечено</option><option >WhatsApp</option><option >Telegram</option><option >MAX</option><option >ВКонтакте</option><option >почта</option><option >другое</option>
+        </select>
+      </label>
+      <span class="small muted series"></span>
+      <span class="small muted st-at"></span>
+      <a class="muted small" href="https://yandex.ru/maps/org/papa_karlo/206331728321/" target="_blank" rel="noopener">карточка на Картах</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <section>
+      <h3>Сайт</h3><span class="badge b-red">сайта нет</span><div class="muted small">Свой сайт в карточке не указан – есть карточка на Яндекс.Картах, Telegram, MAX, ВКонтакте и Одноклассники.</div>
+      <h3>Куда написать</h3>
+      <div class="channels"><a class="chip chip-primary" href="https://t.me/Papacarlo96" target="_blank" rel="noopener">Телеграм</a> <a class="chip chip-primary" href="https://max.ru/id661200103200_biz" target="_blank" rel="noopener">Макс</a> <a class="chip chip-primary" href="https://vk.ru/kuhni_papa_karlo" target="_blank" rel="noopener">ВКонтакте</a> <a class="chip " href="https://ok.ru/profile/327441991787" target="_blank" rel="noopener">ok</a></div>
+      <div class="muted small">Телефон: +79126654545</div>
+      <h3>Часы</h3><div class="small">Ежедневно 10:00–18:00</div>
+      <h3>Цены с карточки</h3><div class="muted">Цен на карточке нет</div>
+      
+    </section>
+    <section>
+      <h3>Крючок из отзывов</h3><blockquote>«Директор Андрей — большой молодец: очень клиентоориентирован, всё тщательно вымерил, предложил несколько удобных вариантов.»<footer>Александр Осокин, 14 июля 2025 · ★★★★★</footer></blockquote><div class="small">Клиент хвалит директора за внимательный замер и варианты. В демо вынесены бесплатный замер, шоурум, кухни из карточки и расчёт с отправкой в Telegram.</div>
+      <h3>Сообщение <button class="copy" type="button">Скопировать</button></h3>
+      <textarea class="msg" readonly rows="8">Здравствуйте! Меня зовут Евгений, я делаю сайты для местного бизнеса. В отзыве на Яндекс Картах от 14 июля 2025 года Александр Осокин пишет: «Директор Андрей — большой молодец: очень клиентоориентирован, всё тщательно вымерил, предложил несколько удобных вариантов.» В демо я собрал кухни из Вашей карточки, вынес бесплатный замер и шоурум на Мамина-Сибиряка, а расчёт можно отправить Вам в Telegram.
+
+https://erzhevsky-glitch.github.io/mebel-206331728321-demo/
+
+Следом отправлю короткий ролик – в нём видно, как сайт выглядит на телефоне. Вам был бы интересен такой сайт и что Вы хотели бы добавить на страницу?</textarea>
+      <h3>Ссылка на демо-сайт</h3><div class="demo"><a href="https://erzhevsky-glitch.github.io/mebel-206331728321-demo/" target="_blank" rel="noopener">https://erzhevsky-glitch.github.io/mebel-206331728321-demo/</a></div>
+    </section>
+  </div>
+</article>
+</main>
+<footer class="page">Индекс горячести: нет сайта +45 (заглушка или мёртвый +35, устарел +15) · отзывов больше 50 +25 (11–50 +15, до 10 +5) · рейтинг от 4,7 +15 (4,3–4,6 +10, ниже +5) · есть куда написать +10 · прайса нет или устарел +5. От 70 – горячо, 45–69 – тепло. Статусы сохраняются в базу охоты (база.json), если карта открыта фразой «открой карту охоты»; для учёта в таблице рядом лежит база.csv. Скилл «Охотник: клиенты с Карт», курс «Вайб-сайты».</footer>
+<script>
+(function(){
+  // Статусы: правда – база.json. Клик отправляется на локальный сервер карты (karta-server.mjs) и пишется в базу.
+  // Нет сервера – отметка ждёт в браузере (pending) и досылается, как только карта откроется через сервер.
+  var API='http://localhost:4790', HUNT=document.body.dataset.hunt, note=document.getElementById('save-note');
+  var key=function(n){return 'ohota-pending:'+HUNT+':'+n};
+  var show=function(t,ok){note.hidden=false;note.textContent=t;note.className='save-note'+(ok?' ok':'')};
+  var post=function(n,st){return fetch(API+'/__status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hunt:HUNT,n:n,status:st})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error);return j})};
+  var online=false;
+  try{var m=location.hash.match(/pending=([^&]+)/); if(m){var got=JSON.parse(decodeURIComponent(m[1])); Object.keys(got).forEach(function(n){localStorage.setItem(key(n),got[n])}); history.replaceState(null,'',location.pathname);}}catch(e){}
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  cards.forEach(function(c){
+    var n=c.dataset.n, sel=c.querySelector('.status-select'), at=c.querySelector('.st-at');
+    try{var p=localStorage.getItem(key(n)); if(p) sel.value=p;}catch(e){}
+    var ch=c.querySelector('.channel-select');
+    if(ch) ch.addEventListener('change',function(){fetch(API+'/__channel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hunt:HUNT,n:n,channel:ch.value})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;show('№'+n+': мессенджер – '+(ch.value||'не отмечен'),true)}).catch(function(){show('Мессенджер не сохранился: карта открыта без сервера. Скажите Клоду «открой карту охоты».')})});
+    sel.addEventListener('change',function(){
+      var st=sel.value; try{localStorage.setItem(key(n),st)}catch(e){}
+      post(n,st).then(function(j){try{localStorage.removeItem(key(n))}catch(e){} c.dataset.status=st; if(at)at.textContent=st==='новый'?'':'с '+j.statusAt; show('№'+n+': «'+st+'» сохранено в базу охоты',true)})
+        .catch(function(){show('№'+n+': «'+st+'» пока сохранено только в этом браузере. Скажите Клоду «открой карту охоты» – отметка сама попадёт в базу.')});
+    });
+    var btn=c.querySelector('.copy'), ta=c.querySelector('.msg');
+    btn.addEventListener('click',function(){
+      var done=function(){btn.textContent='Скопировано';btn.classList.add('done');setTimeout(function(){btn.textContent='Скопировать';btn.classList.remove('done')},1500)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,function(){ta.select();document.execCommand('copy');done()})}
+      else{ta.select();document.execCommand('copy');done()}
+    });
+  });
+  fetch(API+'/__ping').then(function(r){return r.json()}).then(function(){
+    online=true; var sent=0, jobs=[];
+    cards.forEach(function(c){var n=c.dataset.n,p=null;try{p=localStorage.getItem(key(n))}catch(e){}
+      if(p&&p!==c.dataset.status) jobs.push(post(n,p).then(function(){sent++;try{localStorage.removeItem(key(n))}catch(e){}}));
+      else if(p){try{localStorage.removeItem(key(n))}catch(e){}}});
+    Promise.all(jobs).then(function(){if(sent)show('Досохранил в базу отметок: '+sent,true)});
+  }).catch(function(){
+    if(location.protocol!=='file:'){show('Сервер карты выключен: отметки пока сохраняются только в этом браузере. Скажите Клоду «открой карту охоты» – они сами попадут в базу.');return;}
+    note.hidden=false;note.className='save-note';
+    note.innerHTML='Карта открыта как файл – отметки статусов отсюда в базу охоты не попадут. <a id="go-live" href="#">Открыть живую карту</a> (если не открылась – скажите Клоду «открой карту охоты»).';
+    document.getElementById('go-live').addEventListener('click',function(e){
+      e.preventDefault(); var p={};
+      cards.forEach(function(c){var n=c.dataset.n;try{var v=localStorage.getItem(key(n));if(v)p[n]=v}catch(x){}});
+      location.href=API+'/'+encodeURIComponent(HUNT)+'/'+encodeURIComponent('отчёт.html')+(Object.keys(p).length?'#pending='+encodeURIComponent(JSON.stringify(p)):'');
+    });
+  });
+  var list=document.getElementById('list');
+  document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('[data-filter]').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+    var f=b.dataset.filter;
+    document.querySelectorAll('.card').forEach(function(c){
+      var show=f==='all'||(f==='hot'&&c.dataset.level==='горячо')||(f==='nosite'&&c.dataset.nosite==='1')||(f==='writable'&&c.dataset.writable==='1');
+      c.style.display=show?'':'none';
+    });
+  })});
+  document.querySelectorAll('[data-sort]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('[data-sort]').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+    var k=b.dataset.sort; var cards=[].slice.call(document.querySelectorAll('.card'));
+    cards.sort(function(a,c){return parseFloat(c.dataset[k])-parseFloat(a.dataset[k])});
+    cards.forEach(function(c){list.appendChild(c)});
+  })});
+})();
+</script>
+</body>
+</html>
